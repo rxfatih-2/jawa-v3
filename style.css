@@ -1,16 +1,17 @@
 :root {
   --bg-parchment: #f6efe2;
-  --bg-card: #fbf7ef;
-  --bg-night: #1c1611;
-  --ink-primary: #2b2118;
-  --ink-muted: #665645;
+  --bg-card: rgba(251, 247, 239, 0.93);
+  --bg-night: #191410;
+  --bg-night-deep: #110d0a;
+  --ink-primary: #2a2017;
+  --ink-muted: #5e4f3f;
   --ink-light: #f6efe2;
   --gold-main: #b8893d;
   --gold-bright: #e3c178;
   --gold-dark: #7d581e;
-  --border-soft: rgba(184, 137, 61, 0.28);
-  --shadow-soft: 0 14px 36px rgba(28, 22, 17, 0.12);
-  --radius-lg: 20px;
+  --border-soft: rgba(184, 137, 61, 0.32);
+  --shadow-soft: 0 16px 38px rgba(17, 13, 10, 0.16);
+  --radius-lg: 22px;
   --radius-md: 14px;
 }
 
@@ -26,7 +27,7 @@ html {
 }
 
 body {
-  background-color: var(--bg-parchment);
+  background-color: var(--bg-night-deep);
   color: var(--ink-primary);
   font-family: 'Plus Jakarta Sans', sans-serif;
   line-height: 1.7;
@@ -46,7 +47,7 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 /* =========================================
-   1. LATAR BELAKANG VIDEO UTAMA (VIDEO 2)
+   1. VIDEO BACKGROUND UTAMA (VIDEO 2 - WAYANG)
    ========================================= */
 .main-video-bg-wrap {
   position: fixed;
@@ -60,17 +61,21 @@ h1, h2, h3, .hero-names, .gate-title {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.65) contrast(1.05);
+  filter: brightness(0.62) contrast(1.06);
 }
 
 .main-bg-tint {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(28,22,17,0.72) 0%, rgba(15,11,8,0.92) 100%);
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(25, 20, 16, 0.64) 0%,
+    rgba(14, 10, 8, 0.88) 100%
+  );
 }
 
 /* =========================================
-   2. PINTU GERBANG PEMBUKA (VIDEO 1)
+   2. GERBANG PEMBUKA (VIDEO 1 & SAYAP KELIR)
    ========================================= */
 .opening-gate {
   position: fixed;
@@ -81,7 +86,7 @@ h1, h2, h3, .hero-names, .gate-title {
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  transition: visibility 1.2s ease;
+  transition: visibility 1.25s ease;
 }
 
 .opening-gate.opened {
@@ -95,14 +100,14 @@ h1, h2, h3, .hero-names, .gate-title {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.55) contrast(1.1);
+  filter: brightness(0.58) contrast(1.08);
   z-index: 1;
 }
 
 .gate-overlay-tint {
   position: absolute;
   inset: 0;
-  background: rgba(18, 13, 9, 0.75);
+  background: radial-gradient(circle at center, rgba(22, 16, 12, 0.55), rgba(10, 8, 6, 0.86));
   z-index: 2;
 }
 
@@ -111,19 +116,20 @@ h1, h2, h3, .hero-names, .gate-title {
   top: 0;
   bottom: 0;
   width: 50.5%;
-  background: linear-gradient(160deg, #1f1812 0%, #0d0906 100%);
+  background: linear-gradient(165deg, rgba(28, 21, 16, 0.72) 0%, rgba(12, 9, 7, 0.88) 100%);
+  backdrop-filter: blur(2px);
   transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
   z-index: 3;
 }
 
 .gate-left {
   left: 0;
-  border-right: 1px solid rgba(227, 193, 120, 0.3);
+  border-right: 1px solid rgba(227, 193, 120, 0.35);
 }
 
 .gate-right {
   right: 0;
-  border-left: 1px solid rgba(227, 193, 120, 0.3);
+  border-left: 1px solid rgba(227, 193, 120, 0.35);
 }
 
 .opening-gate.opened .gate-left {
@@ -138,9 +144,9 @@ h1, h2, h3, .hero-names, .gate-title {
   position: relative;
   z-index: 4;
   padding: 24px;
-  max-width: 440px;
+  max-width: 450px;
   color: var(--ink-light);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
 .opening-gate.opened .gate-content-wrap {
@@ -155,28 +161,24 @@ h1, h2, h3, .hero-names, .gate-title {
   padding: 6px 16px;
   border-radius: 999px;
   border: 1px solid var(--gold-bright);
-  background: rgba(28,22,17,0.6);
+  background: rgba(25, 20, 16, 0.68);
   font-family: 'Cinzel Decorative', serif;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   letter-spacing: 0.15em;
   color: var(--gold-bright);
-  margin-bottom: 16px;
-}
-
-.rxf-badge .diamond {
-  color: var(--gold-bright);
+  margin-bottom: 14px;
 }
 
 .gunungan-portal {
   cursor: pointer;
   display: inline-block;
-  margin: 6px auto 14px;
-  animation: gununganSway 4.5s ease-in-out infinite;
+  margin: 4px auto 12px;
+  animation: gununganSway 4.6s ease-in-out infinite;
   transform-origin: bottom center;
 }
 
 .gunungan-svg {
-  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.65));
   transition: transform 0.3s ease;
 }
 
@@ -199,7 +201,7 @@ h1, h2, h3, .hero-names, .gate-title {
 .gate-title {
   font-size: clamp(2.4rem, 6vw, 3.2rem);
   color: #fffaf0;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .gate-title span {
@@ -209,8 +211,8 @@ h1, h2, h3, .hero-names, .gate-title {
 
 .gate-guest-label {
   font-size: 0.9rem;
-  color: rgba(246, 239, 226, 0.8);
-  margin-bottom: 24px;
+  color: rgba(246, 239, 226, 0.85);
+  margin-bottom: 22px;
 }
 
 .gate-guest-label strong {
@@ -221,7 +223,7 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 /* =========================================
-   3. TOMBOL & NAVIGASI STICKY
+   3. TOMBOL & HAMBURGER DRAWER
    ========================================= */
 .btn-primary-gold {
   display: inline-flex;
@@ -230,7 +232,7 @@ h1, h2, h3, .hero-names, .gate-title {
   gap: 8px;
   background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
   color: #fffaf0;
-  border: 1px solid rgba(255, 250, 240, 0.3);
+  border: 1px solid rgba(255, 250, 240, 0.32);
   padding: 13px 28px;
   border-radius: 999px;
   font-size: 0.9rem;
@@ -238,13 +240,13 @@ h1, h2, h3, .hero-names, .gate-title {
   letter-spacing: 0.04em;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 8px 20px rgba(125, 88, 30, 0.3);
+  box-shadow: 0 8px 22px rgba(125, 88, 30, 0.32);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary-gold:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(125, 88, 30, 0.4);
+  box-shadow: 0 12px 26px rgba(125, 88, 30, 0.42);
 }
 
 .btn-outline-gold {
@@ -255,7 +257,7 @@ h1, h2, h3, .hero-names, .gate-title {
   border-radius: 999px;
   border: 1.5px solid var(--gold-main);
   color: var(--gold-dark);
-  background: rgba(251, 247, 239, 0.85);
+  background: rgba(251, 247, 239, 0.9);
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
@@ -288,7 +290,7 @@ h1, h2, h3, .hero-names, .gate-title {
   justify-content: center;
   gap: 5px;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
 
 .floating-hamburger span {
@@ -300,15 +302,9 @@ h1, h2, h3, .hero-names, .gate-title {
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-.floating-hamburger.active span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-.floating-hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-.floating-hamburger.active span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
+.floating-hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.floating-hamburger.active span:nth-child(2) { opacity: 0; }
+.floating-hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 .nav-drawer {
   position: fixed;
@@ -373,7 +369,7 @@ h1, h2, h3, .hero-names, .gate-title {
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 11, 8, 0.6);
+  background: rgba(15, 11, 8, 0.62);
   z-index: 880;
   opacity: 0;
   pointer-events: none;
@@ -386,7 +382,7 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 /* =========================================
-   4. KONTEN UTAMA & HERO
+   4. KONTEN UTAMA & HERO KELIR
    ========================================= */
 .invitation-main {
   max-width: 960px;
@@ -396,8 +392,8 @@ h1, h2, h3, .hero-names, .gate-title {
 
 .hero-kelir {
   text-align: center;
-  background: rgba(251, 247, 239, 0.92);
-  backdrop-filter: blur(10px);
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border-soft);
   border-radius: 28px;
   padding: 48px 24px;
@@ -471,7 +467,7 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 /* =========================================
-   5. SECTIONS & REVEAL ANIMATION
+   5. SECTION HEADERS (KONTRAS DI ATAS VIDEO WAYANG)
    ========================================= */
 .section-block {
   margin-bottom: 64px;
@@ -480,6 +476,18 @@ h1, h2, h3, .hero-names, .gate-title {
 .sec-head {
   text-align: center;
   margin-bottom: 32px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(25, 20, 16, 0.62);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(227, 193, 120, 0.22);
+}
+
+.saron-container .sec-head {
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  padding: 0;
 }
 
 .sec-kicker {
@@ -491,29 +499,17 @@ h1, h2, h3, .hero-names, .gate-title {
   margin-bottom: 6px;
 }
 
-.section-block:not(.saron-container) .sec-kicker {
-  color: var(--gold-dark);
-}
-
 .sec-title {
   font-size: clamp(2rem, 5vw, 2.8rem);
   color: #fffaf0;
   margin-bottom: 8px;
 }
 
-.section-block:not(.saron-container) .sec-title {
-  color: var(--ink-primary);
-}
-
 .sec-desc {
-  color: rgba(246, 239, 226, 0.8);
+  color: rgba(246, 239, 226, 0.84);
   max-width: 540px;
   margin: 0 auto;
   font-size: 0.95rem;
-}
-
-.section-block:not(.saron-container) .sec-desc {
-  color: var(--ink-muted);
 }
 
 .reveal {
@@ -528,7 +524,7 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 /* =========================================
-   6. KARTU MEMPELAI (3D FLIP WAYANG)
+   6. SEPASANG MEMPELAI (2 FOTO SENDIRI-SENDIRI)
    ========================================= */
 .couple-grid {
   display: grid;
@@ -538,7 +534,7 @@ h1, h2, h3, .hero-names, .gate-title {
 
 .wayang-card {
   perspective: 1200px;
-  height: 420px;
+  height: 430px;
   cursor: pointer;
 }
 
@@ -570,18 +566,18 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 .card-face.front {
-  background: rgba(251, 247, 239, 0.94);
-  backdrop-filter: blur(8px);
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
 }
 
 .arch-frame {
-  width: 190px;
-  height: 230px;
+  width: 192px;
+  height: 235px;
   border-radius: 100px 100px 16px 16px;
   overflow: hidden;
   border: 3px solid var(--gold-main);
   margin-bottom: 16px;
-  box-shadow: 0 8px 20px rgba(43, 33, 24, 0.14);
+  box-shadow: 0 8px 20px rgba(43, 33, 24, 0.16);
 }
 
 .arch-frame img {
@@ -646,7 +642,7 @@ h1, h2, h3, .hero-names, .gate-title {
   font-size: 0.85rem;
   padding: 5px 14px;
   border-radius: 999px;
-  background: rgba(227, 193, 120, 0.12);
+  background: rgba(227, 193, 120, 0.14);
   color: var(--gold-bright);
 }
 
@@ -664,8 +660,8 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 .lakon-card {
-  background: rgba(251, 247, 239, 0.94);
-  backdrop-filter: blur(8px);
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
   padding: 24px 20px;
@@ -700,8 +696,8 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 .event-card {
-  background: rgba(251, 247, 239, 0.94);
-  backdrop-filter: blur(8px);
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
   padding: 26px 22px;
@@ -716,7 +712,7 @@ h1, h2, h3, .hero-names, .gate-title {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(184, 137, 61, 0.15);
+  background: rgba(184, 137, 61, 0.16);
   color: var(--gold-dark);
   font-weight: 700;
   font-size: 0.85rem;
@@ -750,16 +746,13 @@ h1, h2, h3, .hero-names, .gate-title {
    8. BILAH SARON (COUNTDOWN)
    ========================================= */
 .saron-container {
-  background: var(--bg-night);
+  background: rgba(25, 20, 16, 0.94);
+  backdrop-filter: blur(10px);
   padding: 44px 24px;
   border-radius: 26px;
   box-shadow: var(--shadow-soft);
   border: 1px solid var(--border-soft);
 }
-
-.gold-bright { color: var(--gold-bright); }
-.text-light { color: #fffaf0; }
-.text-muted { color: rgba(246, 239, 226, 0.78); }
 
 .saron-rancak {
   display: grid;
@@ -768,7 +761,7 @@ h1, h2, h3, .hero-names, .gate-title {
   max-width: 620px;
   margin: 0 auto;
   padding: 18px;
-  background: #130e0a;
+  background: #120d09;
   border-radius: 18px;
   border: 1.5px solid rgba(227, 193, 120, 0.3);
 }
@@ -813,40 +806,43 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 /* =========================================
-   9. SIMPINGAN GALERI & LIGHTBOX
+   9. SIMPINGAN GALERI (KHUSUS 2 FOTO BERSAMA)
    ========================================= */
 .simpingan-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 780px;
+  margin: 0 auto;
 }
 
 .simpingan-item {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 2px solid var(--border-soft);
-  aspect-ratio: 3 / 4;
+  border: 2px solid var(--gold-main);
+  aspect-ratio: 4 / 5;
   cursor: zoom-in;
   box-shadow: var(--shadow-soft);
-  background: var(--bg-card);
+  background: var(--bg-night);
+  position: relative;
 }
 
 .simpingan-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s ease;
+  transition: transform 0.5s ease;
 }
 
 .simpingan-item:hover img {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(15, 11, 8, 0.9);
+  background: rgba(12, 9, 7, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -864,7 +860,7 @@ h1, h2, h3, .hero-names, .gate-title {
 .lightbox img {
   max-width: 92vw;
   max-height: 85vh;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 2px solid var(--gold-bright);
 }
 
@@ -883,8 +879,8 @@ h1, h2, h3, .hero-names, .gate-title {
    10. FORMULIR, TANDA KASIH & PANGESTU
    ========================================= */
 .pakeliran-form {
-  background: rgba(251, 247, 239, 0.94);
-  backdrop-filter: blur(8px);
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
   padding: 28px 24px;
@@ -915,7 +911,7 @@ h1, h2, h3, .hero-names, .gate-title {
   width: 100%;
   padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(184, 137, 61, 0.4);
+  border: 1px solid rgba(184, 137, 61, 0.42);
   background: #fffdf9;
   color: var(--ink-primary);
   font-family: inherit;
@@ -937,8 +933,8 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 .gift-card {
-  background: rgba(251, 247, 239, 0.94);
-  backdrop-filter: blur(8px);
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
   padding: 26px 20px;
@@ -983,8 +979,8 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 .wish-item {
-  background: rgba(251, 247, 239, 0.94);
-  backdrop-filter: blur(8px);
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
   padding: 18px 20px;
@@ -1016,7 +1012,7 @@ h1, h2, h3, .hero-names, .gate-title {
    11. FOOTER & TOAST
    ========================================= */
 .site-footer {
-  background: var(--bg-night);
+  background: rgba(25, 20, 16, 0.95);
   color: var(--ink-light);
   text-align: center;
   padding: 48px 24px;
