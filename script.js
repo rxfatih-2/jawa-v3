@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const bgMusic = document.getElementById("bgMusic");
   const toast = document.getElementById("toast");
 
-  // 1. Ambil Nama Tamu dari Parameter URL (?to=Nama+Tamu)
+  // 1. Ambil Nama Tamu dari URL (?to=Nama+Tamu)
   const urlParams = new URLSearchParams(window.location.search);
   const guestParam = urlParams.get("to");
   if (guestParam) {
@@ -19,26 +19,34 @@ document.addEventListener("DOMContentLoaded", () => {
     if (wishInput) wishInput.value = guestParam;
   }
 
-  // 2. Putar Kedua Video & Backsound Otomatis Saat Interaksi Pertama
-  if (gateVideo) gateVideo.play().catch(() => {});
-  if (mainVideo) mainVideo.play().catch(() => {});
-
-  let audioStarted = false;
-  function startBacksound() {
-    if (audioStarted || !bgMusic) return;
-    bgMusic.volume = 0.55;
-    bgMusic.play().then(() => {
-      audioStarted = true;
-    }).catch(() => {});
+  // 2. Putar Video Gerbang Otomatis
+  if (gateVideo) {
+    gateVideo.play().catch(() => {});
   }
 
+  // 3. Fungsi Membuka Gerbang & Menyalakan Backsound
   function openKelirGate() {
     openingGate.classList.add("opened");
     body.classList.remove("locked");
-    startBacksound();
-    if (mainVideo) mainVideo.play().catch(() => {});
+
+    // Nyalakan Backsound
+    if (bgMusic) {
+      bgMusic.volume = 0.6;
+      bgMusic.play().catch((err) => {
+        console.log("Audio play blocked/failed:", err);
+      });
+    }
+
+    // Pastikan Video Background Utama Berputar
+    if (mainVideo) {
+      mainVideo.play().catch(() => {});
+    }
+
+    // Hentikan video gerbang setelah transisi selesai agar hemat resource
     if (gateVideo) {
-      setTimeout(() => gateVideo.pause(), 1250);
+      setTimeout(() => {
+        gateVideo.pause();
+      }, 1300);
     }
   }
 
@@ -51,11 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  ["click", "touchstart", "scroll"].forEach((evt) => {
-    window.addEventListener(evt, startBacksound, { once: true, passive: true });
-  });
-
-  // 3. Sticky Hamburger Menu Drawer
+  // 4. Sticky Hamburger Menu Drawer
   const menuToggle = document.getElementById("menuToggle");
   const navDrawer = document.getElementById("navDrawer");
   const drawerBackdrop = document.getElementById("drawerBackdrop");
@@ -75,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", () => toggleDrawer(true));
   });
 
-  // 4. Kartu Mempelai 3D Flip Wayang (2 Foto Sendiri-Sendiri)
+  // 5. Kartu Mempelai 3D Flip Wayang
   document.querySelectorAll(".wayang-card").forEach((card) => {
     card.addEventListener("click", () => {
       card.classList.toggle("flipped");
@@ -88,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 5. Countdown & Bilah Saron Gamelan (Web Audio API)
+  // 6. Countdown & Bilah Saron Gamelan (Web Audio API)
   const targetDate = new Date("2027-08-14T08:00:00+07:00").getTime();
 
   function updateCountdown() {
@@ -149,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 6. Lightbox Galeri Simpingan (2 Foto Bersama)
+  // 7. Lightbox Galeri Simpingan
   const lightbox = document.getElementById("lightboxModal");
   const lightboxImg = document.getElementById("lightboxImg");
   const closeLightbox = document.getElementById("closeLightbox");
@@ -174,7 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 7. RSVP ke WhatsApp
+  // 8. RSVP ke WhatsApp
   const rsvpForm = document.getElementById("rsvpForm");
   rsvpForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -194,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   });
 
-  // 8. Salin Rekening & Toast Notifikasi
+  // 9. Salin Rekening & Toast
   function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add("show");
@@ -213,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 9. Buku Tamu Pangestu (LocalStorage)
+  // 10. Buku Tamu Pangestu (LocalStorage)
   const wishForm = document.getElementById("wishForm");
   const wishList = document.getElementById("wishList");
   const STORAGE_KEY = "rxfatih_pakeliran_wishes";
@@ -267,7 +271,7 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast("Matur nuwun, doa pangestu Anda telah tertempel.");
   });
 
-  // 10. Scroll Reveal Observer
+  // 11. Scroll Reveal Observer
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
