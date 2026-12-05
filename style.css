@@ -47,7 +47,7 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 /* =========================================
-   1. VIDEO BACKGROUND UTAMA (VIDEO 2 - WAYANG)
+   1. VIDEO BACKGROUND UTAMA (VIDEO 2)
    ========================================= */
 .main-video-bg-wrap {
   position: fixed;
@@ -61,21 +61,17 @@ h1, h2, h3, .hero-names, .gate-title {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.62) contrast(1.06);
+  filter: brightness(0.65) contrast(1.06);
 }
 
 .main-bg-tint {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at 50% 35%,
-    rgba(25, 20, 16, 0.64) 0%,
-    rgba(14, 10, 8, 0.88) 100%
-  );
+  background: radial-gradient(circle at 50% 35%, rgba(25, 20, 16, 0.6) 0%, rgba(12, 9, 7, 0.88) 100%);
 }
 
 /* =========================================
-   2. GERBANG PEMBUKA (VIDEO 1 & SAYAP KELIR)
+   2. GERBANG PEMBUKA (VIDEO 1 FULLSCREEN)
    ========================================= */
 .opening-gate {
   position: fixed;
@@ -86,12 +82,13 @@ h1, h2, h3, .hero-names, .gate-title {
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  transition: visibility 1.25s ease;
+  transition: visibility 1.25s ease, opacity 0.8s ease;
 }
 
 .opening-gate.opened {
   pointer-events: none;
   visibility: hidden;
+  opacity: 0;
 }
 
 .gate-bg-video {
@@ -100,49 +97,20 @@ h1, h2, h3, .hero-names, .gate-title {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.58) contrast(1.08);
+  filter: brightness(0.65) contrast(1.08);
   z-index: 1;
 }
 
 .gate-overlay-tint {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(22, 16, 12, 0.55), rgba(10, 8, 6, 0.86));
+  background: radial-gradient(circle at center, rgba(18, 13, 9, 0.4) 0%, rgba(10, 7, 5, 0.82) 100%);
   z-index: 2;
-}
-
-.gate-wing {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.5%;
-  background: linear-gradient(165deg, rgba(28, 21, 16, 0.72) 0%, rgba(12, 9, 7, 0.88) 100%);
-  backdrop-filter: blur(2px);
-  transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
-  z-index: 3;
-}
-
-.gate-left {
-  left: 0;
-  border-right: 1px solid rgba(227, 193, 120, 0.35);
-}
-
-.gate-right {
-  right: 0;
-  border-left: 1px solid rgba(227, 193, 120, 0.35);
-}
-
-.opening-gate.opened .gate-left {
-  transform: translateX(-102%);
-}
-
-.opening-gate.opened .gate-right {
-  transform: translateX(102%);
 }
 
 .gate-content-wrap {
   position: relative;
-  z-index: 4;
+  z-index: 3;
   padding: 24px;
   max-width: 450px;
   color: var(--ink-light);
@@ -161,7 +129,7 @@ h1, h2, h3, .hero-names, .gate-title {
   padding: 6px 16px;
   border-radius: 999px;
   border: 1px solid var(--gold-bright);
-  background: rgba(25, 20, 16, 0.68);
+  background: rgba(25, 20, 16, 0.7);
   font-family: 'Cinzel Decorative', serif;
   font-size: 0.78rem;
   letter-spacing: 0.15em;
@@ -178,7 +146,7 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 .gunungan-svg {
-  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.7));
   transition: transform 0.3s ease;
 }
 
@@ -196,12 +164,14 @@ h1, h2, h3, .hero-names, .gate-title {
   letter-spacing: 0.22em;
   color: var(--gold-bright);
   margin-bottom: 6px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
 }
 
 .gate-title {
   font-size: clamp(2.4rem, 6vw, 3.2rem);
   color: #fffaf0;
   margin-bottom: 10px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.9);
 }
 
 .gate-title span {
@@ -211,8 +181,9 @@ h1, h2, h3, .hero-names, .gate-title {
 
 .gate-guest-label {
   font-size: 0.9rem;
-  color: rgba(246, 239, 226, 0.85);
+  color: rgba(246, 239, 226, 0.9);
   margin-bottom: 22px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
 }
 
 .gate-guest-label strong {
@@ -240,13 +211,13 @@ h1, h2, h3, .hero-names, .gate-title {
   letter-spacing: 0.04em;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(125, 88, 30, 0.32);
+  box-shadow: 0 8px 22px rgba(125, 88, 30, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary-gold:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(125, 88, 30, 0.42);
+  box-shadow: 0 12px 26px rgba(125, 88, 30, 0.45);
 }
 
 .btn-outline-gold {
@@ -467,7 +438,7 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 /* =========================================
-   5. SECTION HEADERS (KONTRAS DI ATAS VIDEO WAYANG)
+   5. SECTION HEADERS
    ========================================= */
 .section-block {
   margin-bottom: 64px;
@@ -524,7 +495,7 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 /* =========================================
-   6. SEPASANG MEMPELAI (2 FOTO SENDIRI-SENDIRI)
+   6. SEPASANG MEMPELAI
    ========================================= */
 .couple-grid {
   display: grid;
@@ -743,7 +714,7 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 /* =========================================
-   8. BILAH SARON (COUNTDOWN)
+   8. BILAH SARON
    ========================================= */
 .saron-container {
   background: rgba(25, 20, 16, 0.94);
@@ -806,7 +777,7 @@ h1, h2, h3, .hero-names, .gate-title {
 }
 
 /* =========================================
-   9. SIMPINGAN GALERI (KHUSUS 2 FOTO BERSAMA)
+   9. SIMPINGAN GALERI (2 FOTO BERSAMA)
    ========================================= */
 .simpingan-strip {
   display: grid;
