@@ -11,19 +11,19 @@
 </head>
 <body class="locked">
 
+  <!-- Backsound Audio (Pastikan file backsound.mp3 ada di folder yang sama) -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="backsound.mp3" type="audio/mpeg" />
+  </audio>
+
   <!-- ==========================================
-       1. GERBANG PEMBUKA (VIDEO 1 & PINTU KELIR)
+       GERBANG PEMBUKA (VIDEO 1 FULLSCREEN)
        ========================================== -->
   <section id="openingGate" class="opening-gate" aria-label="Gerbang Pembuka Undangan">
     <video autoplay muted loop playsinline class="gate-bg-video" id="gateVideo">
-      <source src="WhatsApp Video 2026-12-05 at 10.24.15.mp4" type="video/mp4" />
-      Browser Anda tidak mendukung pemutaran video.
+      <source src="video_1.mp4" type="video/mp4" />
     </video>
     <div class="gate-overlay-tint"></div>
-
-    <!-- Pintu Sayap Kelir Wayang -->
-    <div class="gate-wing gate-left"></div>
-    <div class="gate-wing gate-right"></div>
 
     <div class="gate-content-wrap" id="gateContent">
       <div class="rxf-badge">
@@ -32,8 +32,8 @@
       </div>
 
       <!-- Gunungan Wayang Portal Interaktif -->
-      <div class="gunungan-portal" id="gununganPortal" role="button" tabindex="0" aria-label="Ketuk gunungan untuk membuka undangan">
-        <svg viewBox="0 0 200 270" width="145" height="196" class="gunungan-svg">
+      <div class="gunungan-portal" id="gununganPortal" role="button" tabindex="0" aria-label="Ketuk gunungan untuk membuka">
+        <svg viewBox="0 0 200 270" width="135" height="182" class="gunungan-svg">
           <defs>
             <linearGradient id="goldG" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#f5dc9e"/>
@@ -68,11 +68,11 @@
   </section>
 
   <!-- ==========================================
-       2. BACKGROUND VIDEO UTAMA (VIDEO 2)
+       BACKGROUND VIDEO UTAMA (VIDEO 2)
        ========================================== -->
   <div class="main-video-bg-wrap" aria-hidden="true">
     <video autoplay muted loop playsinline class="main-bg-video" id="mainVideo">
-      <source src="WhatsApp Video 2026-12-05 at 10.24.09.mp4" type="video/mp4" />
+      <source src="video_2.mp4" type="video/mp4" />
     </video>
     <div class="main-bg-tint"></div>
   </div>
@@ -103,9 +103,7 @@
   </nav>
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
 
-  <!-- ==========================================
-       3. KONTEN UTAMA UNDANGAN
-       ========================================== -->
+  <!-- KONTEN UNDANGAN -->
   <main class="invitation-main">
 
     <!-- HERO KELIR -->
@@ -128,7 +126,7 @@
       </p>
     </header>
 
-    <!-- SEPASANG MEMPELAI (2 FOTO SENDIRI-SENDIRI - 3D FLIP CARDS) -->
+    <!-- SEPASANG MEMPELAI (2 FOTO SENDIRI-SENDIRI) -->
     <section id="sepasang" class="section-block reveal">
       <div class="sec-head">
         <span class="sec-kicker">KAMAJAYA &amp; KAMARATIH</span>
@@ -137,7 +135,6 @@
       </div>
 
       <div class="couple-grid">
-        <!-- Foto Pengantin Pria Sendiri -->
         <article class="wayang-card" tabindex="0" role="button" aria-label="Balik kartu Danang Wicaksono">
           <div class="wayang-card-inner">
             <div class="card-face front">
@@ -159,7 +156,6 @@
           </div>
         </article>
 
-        <!-- Foto Pengantin Wanita Sendiri -->
         <article class="wayang-card" tabindex="0" role="button" aria-label="Balik kartu Kinanthi Puspitasari">
           <div class="wayang-card-inner">
             <div class="card-face front">
@@ -183,7 +179,7 @@
       </div>
     </section>
 
-    <!-- LAKON KAMI (4 BABAK PAKELIRAN) -->
+    <!-- LAKON KAMI -->
     <section id="lakon" class="section-block reveal">
       <div class="sec-head">
         <span class="sec-kicker">CARITA PAKELIRAN</span>
@@ -215,7 +211,7 @@
       </div>
     </section>
 
-    <!-- PAHARGYAN & WAKTU -->
+    <!-- PAHARGYAN -->
     <section id="pahargyan" class="section-block reveal">
       <div class="sec-head">
         <span class="sec-kicker">WAKTU &amp; PAPAN</span>
@@ -254,7 +250,7 @@
       </div>
     </section>
 
-    <!-- MENGHITUNG HARI (BILAH SARON GAMELAN) -->
+    <!-- MENGHITUNG HARI (BILAH SARON) -->
     <section id="saron-section" class="section-block saron-container reveal">
       <div class="sec-head">
         <span class="sec-kicker gold-bright">GENDING PANGAREPTAN</span>
@@ -286,7 +282,7 @@
       </div>
     </section>
 
-    <!-- SIMPINGAN GALERI (2 FOTO BERSAMA + 2 FOTO KELIR) -->
+    <!-- SIMPINGAN GALERI (2 FOTO BERSAMA) -->
     <section id="simpingan" class="section-block reveal">
       <div class="sec-head">
         <span class="sec-kicker">JEJER SIMPINGAN KELIR</span>
@@ -295,15 +291,14 @@
       </div>
 
       <div class="simpingan-strip">
-        <!-- Foto Bersama 1 -->
         <figure class="simpingan-item" data-full="fbb2.jpg">
           <img src="fbb2.jpg" alt="Potret Bersama 1" />
         </figure>
-        <!-- Foto Bersama 2 -->
         <figure class="simpingan-item" data-full="fbb1.jpg">
-          <img src="fbb1.jpg" />
+          <img src="fbb1.jpg" alt="Potret Bersama 2" />
         </figure>
-        
+      </div>
+    </section>
 
     <!-- RSVP WHATSAPP -->
     <section id="rsvp" class="section-block reveal">
@@ -363,7 +358,7 @@
       </div>
     </section>
 
-    <!-- PANGESTU & BUKU TAMU -->
+    <!-- PANGESTU -->
     <section id="pangestu" class="section-block reveal">
       <div class="sec-head">
         <span class="sec-kicker">DOA &amp; RESTU</span>
@@ -396,7 +391,7 @@
       </div>
     </section>
 
-    <!-- FOOTER PENUTUP -->
+    <!-- FOOTER -->
     <footer class="site-footer">
       <p class="closing-javanese">Matur Nuwun</p>
       <p class="closing-sub">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
@@ -414,7 +409,7 @@
     <img id="lightboxImg" src="" alt="Pratinjau Foto" />
   </div>
 
-  <!-- TOAST NOTIFIKASI -->
+  <!-- TOAST -->
   <div id="toast" class="toast" role="status"></div>
 
   <script src="script.js"></script>
