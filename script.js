@@ -5,9 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const gununganPortal = document.getElementById("gununganPortal");
   const gateVideo = document.getElementById("gateVideo");
   const mainVideo = document.getElementById("mainVideo");
+  const bgMusic = document.getElementById("bgMusic");
   const toast = document.getElementById("toast");
 
-  // 1. Ambil Nama Tamu dari URL (?to=Nama+Tamu)
+  // 1. Ambil Nama Tamu dari Parameter URL (?to=Nama+Tamu)
   const urlParams = new URLSearchParams(window.location.search);
   const guestParam = urlParams.get("to");
   if (guestParam) {
@@ -18,23 +19,43 @@ document.addEventListener("DOMContentLoaded", () => {
     if (wishInput) wishInput.value = guestParam;
   }
 
-  // 2. Pastikan Video Berputar Otomatis
+  // 2. Putar Kedua Video & Backsound Otomatis Saat Interaksi Pertama
   if (gateVideo) gateVideo.play().catch(() => {});
   if (mainVideo) mainVideo.play().catch(() => {});
 
-  // 3. Buka Kelir & Gerbang
+  let audioStarted = false;
+  function startBacksound() {
+    if (audioStarted || !bgMusic) return;
+    bgMusic.volume = 0.55;
+    bgMusic.play().then(() => {
+      audioStarted = true;
+    }).catch(() => {});
+  }
+
   function openKelirGate() {
     openingGate.classList.add("opened");
     body.classList.remove("locked");
+    startBacksound();
+    if (mainVideo) mainVideo.play().catch(() => {});
     if (gateVideo) {
-      setTimeout(() => gateVideo.pause(), 1200);
+      setTimeout(() => gateVideo.pause(), 1250);
     }
   }
 
   openGateBtn.addEventListener("click", openKelirGate);
   gununganPortal.addEventListener("click", openKelirGate);
+  gununganPortal.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openKelirGate();
+    }
+  });
 
-  // 4. Sticky Hamburger Menu Drawer
+  ["click", "touchstart", "scroll"].forEach((evt) => {
+    window.addEventListener(evt, startBacksound, { once: true, passive: true });
+  });
+
+  // 3. Sticky Hamburger Menu Drawer
   const menuToggle = document.getElementById("menuToggle");
   const navDrawer = document.getElementById("navDrawer");
   const drawerBackdrop = document.getElementById("drawerBackdrop");
@@ -54,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", () => toggleDrawer(true));
   });
 
-  // 5. Kartu Mempelai 3D Flip Wayang
+  // 4. Kartu Mempelai 3D Flip Wayang (2 Foto Sendiri-Sendiri)
   document.querySelectorAll(".wayang-card").forEach((card) => {
     card.addEventListener("click", () => {
       card.classList.toggle("flipped");
@@ -67,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 6. Countdown & Bilah Saron Gamelan (Web Audio API)
+  // 5. Countdown & Bilah Saron Gamelan (Web Audio API)
   const targetDate = new Date("2027-08-14T08:00:00+07:00").getTime();
 
   function updateCountdown() {
@@ -128,7 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 7. Lightbox Galeri Simpingan
+  // 6. Lightbox Galeri Simpingan (2 Foto Bersama)
   const lightbox = document.getElementById("lightboxModal");
   const lightboxImg = document.getElementById("lightboxImg");
   const closeLightbox = document.getElementById("closeLightbox");
@@ -153,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 8. RSVP ke WhatsApp
+  // 7. RSVP ke WhatsApp
   const rsvpForm = document.getElementById("rsvpForm");
   rsvpForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -173,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   });
 
-  // 9. Salin Rekening & Toast
+  // 8. Salin Rekening & Toast Notifikasi
   function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add("show");
@@ -192,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 10. Buku Tamu Pangestu (LocalStorage)
+  // 9. Buku Tamu Pangestu (LocalStorage)
   const wishForm = document.getElementById("wishForm");
   const wishList = document.getElementById("wishList");
   const STORAGE_KEY = "rxfatih_pakeliran_wishes";
@@ -246,7 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast("Matur nuwun, doa pangestu Anda telah tertempel.");
   });
 
-  // 11. Scroll Reveal Observer
+  // 10. Scroll Reveal Observer
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
