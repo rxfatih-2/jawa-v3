@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const gununganPortal = document.getElementById("gununganPortal");
   const gateVideo = document.getElementById("gateVideo");
   const mainVideo = document.getElementById("mainVideo");
-  const bgMusic = document.getElementById("bgMusic");
+  const bgMusic = document.getElementById("bgAudio");
   const toast = document.getElementById("toast");
 
   // 1. Ambil Nama Tamu dari URL (?to=Nama+Tamu)
@@ -24,16 +24,18 @@ document.addEventListener("DOMContentLoaded", () => {
     gateVideo.play().catch(() => {});
   }
 
-  // 3. Fungsi Membuka Gerbang & Menyalakan Backsound
+  // 3. Fungsi Utama Membuka Undangan & Menyalakan Backsound
   function openKelirGate() {
     openingGate.classList.add("opened");
     body.classList.remove("locked");
 
-    // Nyalakan Backsound
+    // Paksa nyalakan backsound
     if (bgMusic) {
-      bgMusic.volume = 0.6;
-      bgMusic.play().catch((err) => {
-        console.log("Audio play blocked/failed:", err);
+      bgMusic.volume = 0.7;
+      bgMusic.play().then(() => {
+        console.log("Backsound berhasil diputar!");
+      }).catch((err) => {
+        console.log("Gagal memutar backsound:", err);
       });
     }
 
@@ -42,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
       mainVideo.play().catch(() => {});
     }
 
-    // Hentikan video gerbang setelah transisi selesai agar hemat resource
+    // Jeda video gerbang setelah terbuka agar hemat resource HP
     if (gateVideo) {
       setTimeout(() => {
         gateVideo.pause();
@@ -50,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Event listener untuk membuka gerbang & menyalakan musik
   openGateBtn.addEventListener("click", openKelirGate);
   gununganPortal.addEventListener("click", openKelirGate);
   gununganPortal.addEventListener("keydown", (e) => {
@@ -58,6 +61,13 @@ document.addEventListener("DOMContentLoaded", () => {
       openKelirGate();
     }
   });
+
+  // Back-up listener sentuhan pertama di layar jika tamu mengetuk area lain
+  window.addEventListener("click", () => {
+    if (bgMusic && bgMusic.paused && !openingGate.classList.contains("opened")) {
+      bgMusic.play().catch(() => {});
+    }
+  }, { once: true });
 
   // 4. Sticky Hamburger Menu Drawer
   const menuToggle = document.getElementById("menuToggle");
