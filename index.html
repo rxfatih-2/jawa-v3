@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pawiwahan Agung — Danang &amp; Kinanthi | RXFatih</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- ==========================================
+       1. GERBANG PEMBUKA (VIDEO 1 & PINTU KELIR)
+       ========================================== -->
+  <section id="openingGate" class="opening-gate" aria-label="Gerbang Pembuka Undangan">
+    <video autoplay muted loop playsinline class="gate-bg-video" id="gateVideo">
+      <source src="video_1.mp4" type="video/mp4" />
+      Browser Anda tidak mendukung pemutaran video.
+    </video>
+    <div class="gate-overlay-tint"></div>
+
+    <!-- Pintu Sayap Kelir Wayang -->
+    <div class="gate-wing gate-left"></div>
+    <div class="gate-wing gate-right"></div>
+
+    <div class="gate-content-wrap" id="gateContent">
+      <div class="rxf-badge">
+        <span class="diamond">❖</span>
+        <span>RXFATIH • PAKELIRAN EDITION</span>
+      </div>
+
+      <!-- Gunungan Wayang Portal Interaktif -->
+      <div class="gunungan-portal" id="gununganPortal" role="button" tabindex="0" aria-label="Ketuk gunungan untuk membuka undangan">
+        <svg viewBox="0 0 200 270" width="145" height="196" class="gunungan-svg">
+          <defs>
+            <linearGradient id="goldG" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f5dc9e"/>
+              <stop offset="50%" stop-color="#c89d54"/>
+              <stop offset="100%" stop-color="#845e23"/>
+            </linearGradient>
+            <linearGradient id="ebonyG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1f1812"/>
+              <stop offset="100%" stop-color="#0f0b08"/>
+            </linearGradient>
+          </defs>
+          <path d="M100 12 C138 62, 185 130, 188 195 C190 226, 165 248, 100 248 C35 248, 10 226, 12 195 C15 130, 62 62, 100 12 Z"
+                fill="url(#ebonyG)" stroke="url(#goldG)" stroke-width="4"/>
+          <path d="M100 24 C132 72, 172 132, 175 190 C177 215, 154 235, 100 235 C46 235, 23 215, 25 190 C28 132, 68 72, 100 24 Z"
+                fill="none" stroke="url(#goldG)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <path d="M100 235 L100 52" stroke="url(#goldG)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M100 175 Q68 160 52 180 Q74 188 100 182" fill="none" stroke="url(#goldG)" stroke-width="2"/>
+          <path d="M100 175 Q132 160 148 180 Q126 188 100 182" fill="none" stroke="url(#goldG)" stroke-width="2"/>
+          <rect x="88" y="202" width="24" height="33" rx="3" fill="#18120c" stroke="url(#goldG)" stroke-width="2"/>
+          <rect x="96" y="248" width="8" height="22" rx="2" fill="url(#goldG)"/>
+        </svg>
+      </div>
+
+      <p class="gate-kicker">SERAT PAWIWAHAN AGUNG</p>
+      <h1 class="gate-title">Danang <span>&amp;</span> Kinanthi</h1>
+      <p class="gate-guest-label">Katur dhumateng Bapak/Ibu/Saudara/i:<br><strong id="guestNameDisplay">Tamu Undangan</strong></p>
+
+      <button type="button" id="openGateBtn" class="btn-primary-gold">
+        <span>Buka Kelir Undangan</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       2. BACKGROUND VIDEO UTAMA (VIDEO 2)
+       ========================================== -->
+  <div class="main-video-bg-wrap" aria-hidden="true">
+    <video autoplay muted loop playsinline class="main-bg-video" id="mainVideo">
+      <source src="video_2.mp4" type="video/mp4" />
+    </video>
+    <div class="main-bg-tint"></div>
+  </div>
+
+  <!-- STICKY HAMBURGER MENU -->
+  <button type="button" id="menuToggle" class="floating-hamburger" aria-label="Buka Navigasi" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav id="navDrawer" class="nav-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="diamond">❖</span>
+      <span>RXFATIH PAKELIRAN</span>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="#sepasang">Sepasang Mempelai</a></li>
+      <li><a href="#lakon">Lakon Kami</a></li>
+      <li><a href="#pahargyan">Pahargyan &amp; Waktu</a></li>
+      <li><a href="#saron-section">Menghitung Hari</a></li>
+      <li><a href="#simpingan">Simpingan Galeri</a></li>
+      <li><a href="#rsvp">Konfirmasi Kehadiran</a></li>
+      <li><a href="#tanda-kasih">Tanda Kasih</a></li>
+      <li><a href="#pangestu">Pangestu &amp; Doa</a></li>
+    </ul>
+    <p class="drawer-footer-text">Crafted by <strong>RXFatih</strong></p>
+  </nav>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <!-- ==========================================
+       3. KONTEN UTAMA UNDANGAN
+       ========================================== -->
+  <main class="invitation-main">
+
+    <!-- HERO KELIR -->
+    <header class="hero-kelir reveal">
+      <div class="hero-brand-top">
+        <span class="diamond">❖</span>
+        <span>RXFATIH DIGITAL INVITATION</span>
+      </div>
+      <p class="hero-sanskrit">“Swastiastu — Mugi rahayu sagung dumadi tansah pinaringan berkah”</p>
+      <h2 class="hero-names">Danang <span class="amp">&amp;</span> Kinanthi</h2>
+      <p class="hero-subdate">Sabtu Pon, 14 Agustus 2027 • Pendapa Ndalem Kusumo, Kotagede, Yogyakarta</p>
+
+      <div class="ornate-divider">
+        <span></span><i>❖</i><span></span>
+      </div>
+
+      <p class="hero-intro">
+        Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i
+        sekalian untuk menghadiri upacara pawiwahan agung putra-putri kami.
+      </p>
+    </header>
+
+    <!-- SEPASANG MEMPELAI (2 FOTO SENDIRI-SENDIRI - 3D FLIP CARDS) -->
+    <section id="sepasang" class="section-block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker">KAMAJAYA &amp; KAMARATIH</span>
+        <h2 class="sec-title">Sepasang Mempelai</h2>
+        <p class="sec-desc">Ketuk kartu bingkai wayang di bawah untuk membalik dan melihat silsilah keluarga.</p>
+      </div>
+
+      <div class="couple-grid">
+        <!-- Foto Pengantin Pria Sendiri -->
+        <article class="wayang-card" tabindex="0" role="button" aria-label="Balik kartu Danang Wicaksono">
+          <div class="wayang-card-inner">
+            <div class="card-face front">
+              <div class="arch-frame">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Danang Wicaksono" />
+              </div>
+              <span class="role-pill">Mempelai Kakung</span>
+              <h3>Danang Wicaksono, S.Ars.</h3>
+              <span class="flip-hint">↻ Ketuk untuk membalik</span>
+            </div>
+            <div class="card-face back">
+              <span class="emblem">❖ KAMAJAYA ❖</span>
+              <h3>Danang Wicaksono</h3>
+              <p class="parent-label">Putra pertama dari:</p>
+              <p class="parent-names">Bapak Suryo Hadiningrat<br>&amp; Ibu Sri Rahayu</p>
+              <span class="origin-tag">Trah Kotagede, Yogyakarta</span>
+              <span class="flip-hint light">↻ Ketuk untuk kembali</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Foto Pengantin Wanita Sendiri -->
+        <article class="wayang-card" tabindex="0" role="button" aria-label="Balik kartu Kinanthi Puspitasari">
+          <div class="wayang-card-inner">
+            <div class="card-face front">
+              <div class="arch-frame">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Kinanthi Puspitasari" />
+              </div>
+              <span class="role-pill">Mempelai Putri</span>
+              <h3>Kinanthi Puspitasari, S.Psi.</h3>
+              <span class="flip-hint">↻ Ketuk untuk membalik</span>
+            </div>
+            <div class="card-face back">
+              <span class="emblem">❖ KAMARATIH ❖</span>
+              <h3>Kinanthi Puspitasari</h3>
+              <p class="parent-label">Putri kedua dari:</p>
+              <p class="parent-names">Bapak Bambang Widodo<br>&amp; Ibu Endang Lestari</p>
+              <span class="origin-tag">Trah Surakarta Hadiningrat</span>
+              <span class="flip-hint light">↻ Ketuk untuk kembali</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LAKON KAMI (4 BABAK PAKELIRAN) -->
+    <section id="lakon" class="section-block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker">CARITA PAKELIRAN</span>
+        <h2 class="sec-title">Lakon Kami</h2>
+        <p class="sec-desc">Empat babak perjalanan rasa yang menyatukan dua trah dalam ikatan suci.</p>
+      </div>
+
+      <div class="lakon-grid">
+        <div class="lakon-card">
+          <span class="babak-tag">Babak I • Jejer</span>
+          <h3>Tepung (2022)</h3>
+          <p>Pertemuan pertama di pelataran seni Yogyakarta. Obrolan hangat tentang arsitektur membuka jalan panjang.</p>
+        </div>
+        <div class="lakon-card">
+          <span class="babak-tag">Babak II • Pathet Nem</span>
+          <h3>Tresna (2024)</h3>
+          <p>Merajut hari bersama dalam suka dan duka, saling menguatkan dan menyamakan arah tujuan hidup.</p>
+        </div>
+        <div class="lakon-card">
+          <span class="babak-tag">Babak III • Pathet Sanga</span>
+          <h3>Lamaran (2026)</h3>
+          <p>Utusan keluarga hadir membawa niat tulus, mengikat janji di hadapan para sesepuh kedua belah pihak.</p>
+        </div>
+        <div class="lakon-card">
+          <span class="babak-tag">Babak IV • Pathet Manyura</span>
+          <h3>Panggih (2027)</h3>
+          <p>Puncak lakon pakeliran saat ijab qabul dan upacara panggih mempertemukan kedua pengantin di pelaminan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAHARGYAN & WAKTU -->
+    <section id="pahargyan" class="section-block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker">WAKTU &amp; PAPAN</span>
+        <h2 class="sec-title">Pahargyan</h2>
+        <p class="sec-desc">Sabtu Pon, 14 Agustus 2027 • Pendapa Ndalem Kusumo, Kotagede, Yogyakarta</p>
+      </div>
+
+      <div class="event-grid">
+        <div class="event-card">
+          <span class="event-num">01</span>
+          <h3>Ijab Qabul</h3>
+          <p class="time">08.00 – 09.00 WIB</p>
+          <p class="loc">Pendapa Ndalem Kusumo</p>
+        </div>
+        <div class="event-card">
+          <span class="event-num">02</span>
+          <h3>Upacara Panggih</h3>
+          <p class="time">09.30 – 10.30 WIB</p>
+          <p class="loc">Pendapa Ndalem Kusumo</p>
+        </div>
+        <div class="event-card">
+          <span class="event-num">03</span>
+          <h3>Resepsi Pahargyan</h3>
+          <p class="time">11.00 – 14.00 WIB</p>
+          <p class="loc">Jl. Mondorakan No. 21, Kotagede</p>
+        </div>
+      </div>
+
+      <div class="event-actions">
+        <a href="https://maps.google.com/?q=Pendapa+Ndalem+Kusumo+Kotagede" target="_blank" rel="noopener" class="btn-outline-gold">
+          Buka Peta Lokasi
+        </a>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pawiwahan+Danang+%26+Kinanthi&dates=20270814T010000Z/20270814T070000Z&location=Pendapa+Ndalem+Kusumo+Kotagede" target="_blank" rel="noopener" class="btn-primary-gold">
+          Simpan ke Kalender
+        </a>
+      </div>
+    </section>
+
+    <!-- MENGHITUNG HARI (BILAH SARON GAMELAN) -->
+    <section id="saron-section" class="section-block saron-container reveal">
+      <div class="sec-head">
+        <span class="sec-kicker gold-bright">GENDING PANGAREPTAN</span>
+        <h2 class="sec-title text-light">Menghitung Hari</h2>
+        <p class="sec-desc text-muted">Ketuk bilah saron di bawah untuk membunyikan nada slendro autentik.</p>
+      </div>
+
+      <div class="saron-rancak">
+        <button type="button" class="saron-key" data-freq="261.63">
+          <strong id="cd-days">00</strong>
+          <span>Hari</span>
+          <small>Ji (1)</small>
+        </button>
+        <button type="button" class="saron-key" data-freq="293.66">
+          <strong id="cd-hours">00</strong>
+          <span>Jam</span>
+          <small>Ro (2)</small>
+        </button>
+        <button type="button" class="saron-key" data-freq="329.63">
+          <strong id="cd-minutes">00</strong>
+          <span>Menit</span>
+          <small>Lu (3)</small>
+        </button>
+        <button type="button" class="saron-key" data-freq="392.00">
+          <strong id="cd-seconds">00</strong>
+          <span>Detik</span>
+          <small>Ma (5)</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- SIMPINGAN GALERI (2 FOTO BERSAMA + 2 FOTO KELIR) -->
+    <section id="simpingan" class="section-block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker">JEJER SIMPINGAN KELIR</span>
+        <h2 class="sec-title">Simpingan Galeri</h2>
+        <p class="sec-desc">Ketuk foto untuk melihat pratinjau penuh kenangan bersama.</p>
+      </div>
+
+      <div class="simpingan-strip">
+        <!-- Foto Bersama 1 -->
+        <figure class="simpingan-item" data-full="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" alt="Potret Bersama 1" />
+        </figure>
+        <!-- Foto Bersama 2 -->
+        <figure class="simpingan-item" data-full="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="Potret Bersama 2" />
+        </figure>
+        <!-- Foto Tambahan 3 -->
+        <figure class="simpingan-item" data-full="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=85">
+          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=500&q=80" alt="Simpingan 3" />
+        </figure>
+        <!-- Foto Tambahan 4 -->
+        <figure class="simpingan-item" data-full="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85">
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80" alt="Simpingan 4" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- RSVP WHATSAPP -->
+    <section id="rsvp" class="section-block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker">PAWARTOS KEHADIRAN</span>
+        <h2 class="sec-title">Konfirmasi Kehadiran</h2>
+        <p class="sec-desc">Mohon konfirmasi sebelum 31 Juli 2027 melalui formulir di bawah ini.</p>
+      </div>
+
+      <form id="rsvpForm" class="pakeliran-form">
+        <div class="form-group">
+          <label for="rsvpName">Nama Lengkap</label>
+          <input type="text" id="rsvpName" required placeholder="Contoh: K.R.T. Bagus Santoso" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rsvpStatus">Status Kehadiran</label>
+            <select id="rsvpStatus">
+              <option value="HADIR">InsyaAllah Hadir</option>
+              <option value="BERHALANGAN">Mohon Maaf Berhalangan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rsvpGuests">Jumlah Tamu</label>
+            <select id="rsvpGuests">
+              <option value="1 Orang">1 Orang</option>
+              <option value="2 Orang">2 Orang</option>
+              <option value="Keluarga">Keluarga</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary-gold full-btn">Kirim Konfirmasi via WhatsApp</button>
+      </form>
+    </section>
+
+    <!-- TANDA KASIH -->
+    <section id="tanda-kasih" class="section-block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker">TALI ASIH</span>
+        <h2 class="sec-title">Tanda Kasih</h2>
+        <p class="sec-desc">Doa restu Anda adalah karunia terindah. Bagi yang ingin mengirimkan tanda kasih:</p>
+      </div>
+
+      <div class="gift-grid">
+        <div class="gift-card">
+          <span class="bank">BANK BCA</span>
+          <p class="acc">8610459921</p>
+          <p class="holder">a.n. Danang Wicaksono</p>
+          <button type="button" class="btn-outline-gold copy-btn" data-copy="8610459921">Salin No. Rekening</button>
+        </div>
+        <div class="gift-card">
+          <span class="bank">BANK MANDIRI</span>
+          <p class="acc">1370019283745</p>
+          <p class="holder">a.n. Kinanthi Puspitasari</p>
+          <button type="button" class="btn-outline-gold copy-btn" data-copy="1370019283745">Salin No. Rekening</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANGESTU & BUKU TAMU -->
+    <section id="pangestu" class="section-block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker">DOA &amp; RESTU</span>
+        <h2 class="sec-title">Pangestu</h2>
+        <p class="sec-desc">Tuliskan doa dan ucapan terbaik untuk mengiringi langkah pengantin.</p>
+      </div>
+
+      <div class="pangestu-layout">
+        <form id="wishForm" class="pakeliran-form">
+          <div class="form-group">
+            <label for="wishName">Namamu</label>
+            <input type="text" id="wishName" required placeholder="Tuliskan nama Anda" />
+          </div>
+          <div class="form-group">
+            <label for="wishMessage">Pesan &amp; Doa</label>
+            <textarea id="wishMessage" rows="4" required placeholder="Mugi tansah pinaringan rahayu..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary-gold full-btn">Tempelkan di Sini</button>
+        </form>
+
+        <div id="wishList" class="wish-list" aria-live="polite">
+          <div class="wish-item">
+            <div class="wish-header">
+              <strong>Keluarga Besar RXFatih</strong>
+              <span>Baru saja</span>
+            </div>
+            <p>Sugeng ambal warsa palakrama Danang &amp; Kinanthi. Mugi dados keluarga ingkang sakinah, mawaddah, warahmah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER PENUTUP -->
+    <footer class="site-footer">
+      <p class="closing-javanese">Matur Nuwun</p>
+      <p class="closing-sub">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+      <div class="footer-brand">
+        <span class="diamond">❖</span>
+        <span>RXFATIH PAKELIRAN EDITION</span>
+        <small>© 2027 All Rights Reserved</small>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL LIGHTBOX -->
+  <div id="lightboxModal" class="lightbox" aria-hidden="true">
+    <button type="button" id="closeLightbox" class="lightbox-close" aria-label="Tutup">&times;</button>
+    <img id="lightboxImg" src="" alt="Pratinjau Foto" />
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
